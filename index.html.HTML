@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take the Re Pledge</title>
+    
+    <link rel="icon" type="image/png" href="re_Logo_White_2.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using Inter font from Tailwind's default config */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000; /* Fallback color */
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden; /* Prevent scrollbar from zoom animation */
+        }
+
+        /* Background Animation Container 
+           This is separate from the body so the text doesn't get blurred.
+        */
+        .animated-bg {
+            position: fixed;
+            top: -5%; /* Overlap edges to prevent white borders during blur/shake */
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            z-index: -1;
+            background-image: url('Banner23.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* The Animation: Fluctuates blur and scale */
+            animation: blurMotion 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes blurMotion {
+            0% {
+                filter: blur(3px);
+                transform: scale(1);
+            }
+            100% {
+                filter: blur(8px); /* Increased blur */
+                transform: scale(1.05); /* Slight slow zoom */
+            }
+        }
+
+        /* Custom style for the pledge card */
+        #pledge-card {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+            /* Semi-transparent dark background for readability */
+            background: rgba(15, 23, 42, 0.7); /* Slate-900 with opacity */
+            backdrop-filter: blur(10px); /* Static blur for the card background specifically */
+            /* Subtle violet/indigo border */
+            border: 1px solid rgba(99, 102, 241, 0.3); 
+            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Selection color to match Re branding */
+        ::selection {
+            background: #6366f1;
+            color: white;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="animated-bg"></div>
+
+    <div class="w-full max-w-2xl mx-auto text-center relative z-10">
+
+        <div class="mb-8">
+            <img src="re_Logo_White_2.png" alt="Re Logo" class="mx-auto h-24 sm:h-32 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300">
+        </div>
+
+        <header class="mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight drop-shadow-lg">
+                Take the Re Pledge
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 drop-shadow-md">
+                Earn like an insurer. Stand with the future of on-chain risk.
+            </p>
+        </header>
+
+        <div id="pledge-card" class="rounded-2xl p-8 mb-8 transition-all duration-300 transform hover:border-indigo-500/50 hover:shadow-indigo-500/20">
+            <p id="pledge-text" class="text-xl md:text-2xl font-medium leading-relaxed text-white drop-shadow-sm">
+                I pledge to help connect digital capital to real-world insurance risk.
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+            <button id="refresh-button" class="bg-white text-black font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-black">
+                Show Another Pledge
+            </button>
+            
+            <button id="post-button" class="group bg-transparent border border-indigo-400 text-indigo-300 font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-black flex items-center justify-center gap-2 mx-auto sm:mx-0 backdrop-blur-sm bg-black/30">
+                <span>Post Pledge to</span>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </button>
+        </div>
+
+        <footer class="text-gray-400 text-sm drop-shadow-md">
+            <p class="mb-2">Built for the Re community.</p>
+            <div class="flex justify-center gap-4">
+                <a href="https://x.com/MohdSarim0" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">
+                    Created by @MohdSarim0
+                </a>
+                <span>|</span>
+                <span>Discord: Sarimbby</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Array of pledges customized for Re based on re.xyz
+        const pledges = [
+            "I pledge to stand with Re as Re builds the future of on-chain yield.",
+            "I pledge to trust Re because Re brings real, transparent returns.",
+            "I pledge to support Re while Re unlocks institutional-grade opportunities.",
+            "I pledge to earn with Re knowing Re optimizes every deposit",
+            "I pledge to believe in Re as Re reshapes reinsurance for the world",
+            "I pledge to stay aligned with Re because Re keeps collateral fully secured",
+            "I pledge to follow Re updates as Re delivers daily clarity and confidence.",
+            "I pledge to grow with Re while Re powers sustainable yield strategies.",
+            "I pledge to share Re because Re deserves a global, informed community.",
+            "I pledge to hold Re tokens proudly as Re reflects true underlying value.",
+            "I pledge to stand by Re liquidity as Re maintains deep, reliable pools.",
+            "I pledge to trust Re risk management because Re operates with full transparency.",
+            "I pledge to choose Re strategies as Re offers both high-yield and low-volatility options.",
+            "I pledge to champion Re innovation as Re merges insurance and DeFi seamlessly.",
+            "I pledge to stay committed to Re because Re represents the next era of decentralized finance.",
+        ];
+
+        // Get DOM elements
+        const pledgeTextElement = document.getElementById('pledge-text');
+        const refreshButton = document.getElementById('refresh-button');
+        const postButton = document.getElementById('post-button');
+        
+        let currentPledge = pledges[0];
+
+        // Function to show a random pledge
+        function showRandomPledge() {
+            // Get a random pledge
+            const randomIndex = Math.floor(Math.random() * pledges.length);
+            currentPledge = pledges[randomIndex];
+            
+            // Update the text content
+            pledgeTextElement.textContent = currentPledge;
+        }
+
+        // Event listener for the refresh button
+        refreshButton.addEventListener('click', showRandomPledge);
+
+        // Event listener for the "Post to X" button
+        postButton.addEventListener('click', () => {
+            // Construct the text with updated tags for Re
+            const tweetText = `"${currentPledge}"\n\nI've taken the #RePledge!\n\n@mohdsarim0 @re`;
+
+            // Encode the text for a URL
+            const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+            
+            // Open the pre-filled Twitter window
+            window.open(twitterUrl, '_blank');
+        });
+
+        // Show the first random pledge on page load
+        document.addEventListener('DOMContentLoaded', showRandomPledge);
+    </script>
+
+</body>
+</html>
